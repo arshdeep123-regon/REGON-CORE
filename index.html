@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REGON CORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px;background:#191a1f;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:#e33b36}
+main{padding:22px;max-width:1100px;margin:auto}
+.welcome{margin:20px 0 28px}
+.welcome h1{font-size:28px;margin-bottom:8px}
+.muted{color:#999}
+.section-title{font-size:19px;margin:28px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#1b1c22;border:1px solid #333;border-radius:13px;padding:18px}
+.number{font-size:30px;font-weight:bold;margin-top:12px}
+.red{color:#f04b45}
+button{background:#e33b36;color:white;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button.secondary{background:#303139}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.employee{display:flex;align-items:center;gap:14px}
+.employee-icon{font-size:25px}
+.employee small{display:block;color:#999;margin-top:5px}
+.status{margin-left:auto;color:#e8b84c;font-size:12px}
+input,textarea{width:100%;padding:13px;background:#111217;color:white;border:1px solid #444;border-radius:8px;margin:7px 0 14px}
+.item{padding:14px 0;border-bottom:1px solid #333}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">REGON<span>.</span> CORE</div>
+  <div class="muted">RED DRAGON</div>
+  </header>
+  <main>
+   <section class="welcome">
+     <p class="red">BUSINESS CONTROL CENTER</p>
+       <h1>Welcome to REGON CORE</h1>
+         <p class="muted">Your business. Your projects. One command center.</p>
+          </section>
+
+           <h2 class="section-title">Business Overview</h2>
+            <div class="cards">
+              <div class="card"><div class="muted">Total Leads</div><div class="number" id="leadCount">0</div></div>
+                <div class="card"><div class="muted">Projects</div><div class="number" id="projectCount">0</div></div>
+                  <div class="card"><div class="muted">Tasks</div><div class="number" id="taskCount">0</div></div>
+                    <div class="card"><div class="muted">Delivered</div><div class="number" id="deliveredCount">0</div></div>
+                     </div>
+
+                      <h2 class="section-title">Quick Actions</h2>
+                       <div class="actions">
+                         <button onclick="addLead()">+ Add Lead</button>
+                           <button class="secondary" onclick="addProject()">+ New Project</button>
+                             <button class="secondary" onclick="addTask()">+ Add Task</button>
+                              </div>
+
+                               <h2 class="section-title">AI Employees</h2>
+                                <div class="card">
+                                  <div class="item employee"><span class="employee-icon">🔎</span><div><b>Research Agent</b><small>Business research and leads</small></div><span class="status">PLANNED</span></div>
+                                    <div class="item employee"><span class="employee-icon">🤝</span><div><b>Sales Agent</b><small>Proposals and client briefs</small></div><span class="status">PLANNED</span></div>
+                                      <div class="item employee"><span class="employee-icon">💻</span><div><b>Developer Agent</b><small>Website development</small></div><span class="status">PLANNED</span></div>
+                                        <div class="item employee"><span class="employee-icon">🛡️</span><div><b>Testing Agent</b><small>Quality and security checks</small></div><span class="status">PLANNED</span></div>
+                                          <div class="item employee"><span class="employee-icon">📢</span><div><b>Marketing Agent</b><small>Brand and marketing</small></div><span class="status">PLANNED</span></div>
+                                           </div>
+
+                                            <h2 class="section-title">Recent Leads</h2>
+                                             <div class="card" id="leads"><p class="muted">No leads added yet.</p></div>
+
+                                              <h2 class="section-title">Project Tasks</h2>
+                                               <div class="card" id="tasks"><p class="muted">No tasks added yet.</p></div>
+                                               </main>
+                                               <footer>REGON CORE · RED DRAGON · VERSION 1.0</footer>
+
+                                               <script>
+                                               let leads=JSON.parse(localStorage.getItem('regonLeads')||'[]');
+                                               let projects=JSON.parse(localStorage.getItem('regonProjects')||'[]');
+                                               let tasks=JSON.parse(localStorage.getItem('regonTasks')||'[]');
+
+                                               function save(){
+                                                localStorage.setItem('regonLeads',JSON.stringify(leads));
+                                                 localStorage.setItem('regonProjects',JSON.stringify(projects));
+                                                  localStorage.setItem('regonTasks',JSON.stringify(tasks));
+                                                   render();
+                                                   }
+                                                   function addLead(){
+                                                    let name=prompt('Business name?');
+                                                     if(!name)return;
+                                                      leads.push(name);
+                                                       save();
+                                                       }
+                                                       function addProject(){
+                                                        let name=prompt('Project name?');
+                                                         if(!name)return;
+                                                          projects.push(name);
+                                                           save();
+                                                           }
+                                                           function addTask(){
+                                                            let name=prompt('Task name?');
+                                                             if(!name)return;
+                                                              tasks.push(name);
+                                                               save();
+                                                               }
+                                                               function render(){
+                                                                document.getElementById('leadCount').textContent=leads.length;
+                                                                 document.getElementById('projectCount').textContent=projects.length;
+                                                                  document.getElementById('taskCount').textContent=tasks.length;
+                                                                   document.getElementById('deliveredCount').textContent=0;
+                                                                    document.getElementById('leads').innerHTML=leads.length?leads.map(x=>'<div class="item">'+escapeHTML(x)+'</div>').join(''):'<p class="muted">No leads added yet.</p>';
+                                                                     document.getElementById('tasks').innerHTML=tasks.length?tasks.map(x=>'<div class="item">'+escapeHTML(x)+'</div>').join(''):'<p class="muted">No tasks added yet.</p>';
+                                                                     }
+                                                                     function escapeHTML(s){
+                                                                      return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                                                                      }
+                                                                      render();
+                                                                      </script>
+                                                                      </body>
+                                                                      </html>
+                                                                      
